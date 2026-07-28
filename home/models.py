@@ -166,8 +166,6 @@ class HomePage(Page):
         "home.ServicesIndexPage",
         "home.BlogIndexPage",
         "home.ContactPage",
-        # "home.TeamPage",
-        # "home.PortfolioPage",
     ]
 
     # ==========================================================
