@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Responsible AI">
+  <rect width="800" height="450" fill="#050510"/>
+  <text x="48" y="72" fill="#F0E6FF" font-family="Georgia, serif" font-size="26" font-weight="bold">Responsible AI</text>
+  <text x="48" y="108" fill="#E0D0FF" font-family="sans-serif" font-size="15">Governance &amp; Security</text>
+  <path d="M400 120 L480 160 L480 240 Q400 300 320 240 L320 160 Z" fill="none" stroke="#4B00E0" stroke-width="4"/>
+  <path d="M370 220 L390 245 L430 195" stroke="#F0E6FF" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="200" r="50" fill="#4B00E0" opacity="0.3"/>
+</svg>

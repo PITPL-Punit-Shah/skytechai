@@ -1,0 +1,37 @@
+{% load static wagtailcore_tags navigation_tags %}
+{% get_service_pages as service_pages %}
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+            <img src="{% static 'images/logo.png' %}" alt="Sky Tech AI" class="logo-hex">
+        </a>
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about-us/">About</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="/services/" data-bs-toggle="dropdown">Services</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        {% for service in service_pages %}
+                            <li><a class="dropdown-item" href="{% pageurl service %}"> {{ service.title }}</a> </li>
+                        {% empty %}
+                            <li><span class="dropdown-item text-muted">No Services Found</span></li>
+                        {% endfor %}
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item fw-semibold" href="/services/"> View All Services</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="/blog/">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact-us/">Contact</a></li>
+                <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="/contact-us/">Get a Quote</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

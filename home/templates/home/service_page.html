@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<!-- =========================================================
+Hero Section
+========================================================= -->
+{% for block in page.hero %}
+    {% if block.block_type == "hero" %}
+        <section class="service-hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-7">
+                        <h1>
+                            <span class="hero-title">
+                                {{ block.value.title }}
+                            </span>
+                        </h1>
+                        <p class="hero-copy mt-4">
+                            {{ block.value.subtitle }}
+                        </p>
+                        {% if block.value.button_link %}
+                            <a
+                                href="{% pageurl block.value.button_link %}"
+                                class="btn btn-light px-4 mt-3">
+                                {{ block.value.button_text }}
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div class="col-lg-5">
+                        {% if block.value.hero_image %}
+                            <img
+                                src="{{ block.value.hero_image.file.url }}"
+                                alt="{{ block.value.title }}"
+                                class="hero-art img-fluid">
+                        {% endif %}
+                    </div>
+                </div>
+                <!-- ==========================
+                Statistics
+                =========================== -->
+                {% if page.statistics %}
+                    <div class="stats-strip">
+                        <div class="row g-0 text-center">
+                            {% for stat in page.statistics %}
+                                <div class="col-6 col-lg-3 stat-item">
+                                    <strong>
+                                        {{ stat.value.value }}
+                                    </strong>
+                                    <span>
+                                        {{ stat.value.label }}
+                                    </span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}
+<!-- =========================================================
+Introduction
+========================================================= -->
+{% for block in page.introduction %}
+    {% if block.block_type == "intro" %}
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="lead-title">
+                            {{ block.value.heading }}
+                            {% if block.value.highlighted_text %}
+                                <span class="text-primary">
+                                    {{ block.value.highlighted_text }}
+                                </span>
+                            {% endif %}
+                        </h2>
+                        {{ block.value.description|richtext }}
+                        {% if block.value.description_two %}
+                            {{ block.value.description_two|richtext }}
+                        {% endif %}
+                        {% if block.value.button_link %}
+                            <a
+                                href="{% pageurl block.value.button_link %}"
+                                class="btn btn-primary">
+                                {{ block.value.button_text }}
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- ====================================
+                    Consultation Form
+                    ===================================== -->
+                    <div class="col-lg-6">
+                        {% for form in page.consultation_form %}
+                            {% if form.block_type == "consultation" %}
+                                <form
+                                    method="post"
+                                    class="request-panel contact-form">
+                                    {% csrf_token %}
+                                    <p class="text-white text-center fw-bold mb-3">
+                                        {{ form.value.title }}
+                                    </p>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="full_name"
+                                                placeholder="Full Name"
+                                                required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input
+                                                type="email"
+                                                class="form-control"
+                                                name="business_email"
+                                                placeholder="Email Address"
+                                                required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="phone_number"
+                                                placeholder="Phone Number">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                readonly
+                                                value="{{ form.value.service_name }}"
+                                                name="service">
+                                        </div>
+                                        <div class="col-12">
+                                            <textarea
+                                                class="form-control"
+                                                rows="4"
+                                                name="message"
+                                                placeholder="Project Details"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-light w-100">
+                                                {{ form.value.button_text }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}
+<!-- =========================================================
+Services Section
+========================================================= -->
+<section id="services" class="section-pad">
+    <div class="container text-center">
+        <h2 class="section-title">
+            {{ page.services_heading }}
+        </h2>
+        {% if page.services_description %}
+            <div class="mx-auto mb-5" style="max-width:850px;">
+                {{ page.services_description|richtext }}
+            </div>
+        {% endif %}
+        <div class="row g-4">
+            {% for service in page.services %}
+                {% if service.block_type == "service" %}
+                    <div class="col-md-6 col-lg-4">
+                        <article class="service-card h-100">
+                            {% if service.value.icon %}
+                                <div class="icon-box mb-3">
+                                    <i class="bi {{ service.value.icon }}"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="h5">
+                                {{ service.value.title }}
+                            </h3>
+                            <p class="mb-0">
+                                {{ service.value.description }}
+                            </p>
+                        </article>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- =========================================================
+CTA Section
+========================================================= -->
+{% for block in page.cta_section %}
+    {% if block.block_type == "cta" %}
+        <section class="pb-5">
+            <div class="container">
+                <div class="cta-band d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <p class="mb-1 text-white">
+                            {{ block.value.small_text }}
+                        </p>
+                        <h2 class="mb-0">
+                            {{ block.value.heading }}
+                        </h2>
+                    </div>
+                    {% if block.value.button_link %}
+                        <a
+                            href="{% pageurl block.value.button_link %}"
+                            class="btn btn-light">
+                            {{ block.value.button_text }}
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}
+<!-- =========================================================
+Technologies
+========================================================= -->
+<section id="technologies" class="section-pad">
+    <div class="container text-center">
+        <h2 class="section-title">
+            {{ page.technologies_heading }}
+        </h2>
+        {% if page.technologies_description %}
+            <div class="mx-auto mb-4" style="max-width:850px;">
+                {{ page.technologies_description|richtext }}
+            </div>
+        {% endif %}
+        {% if page.technologies %}
+            <div class="tech-row">
+                {% for technology in page.technologies %}
+                    {% if technology.block_type == "technology" %}
+                        <span class="tech-pill">
+                            <i class="bi bi-check2-circle"></i>
+                            {{ technology.value.name }}
+                        </span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</section>
+<!-- =========================================================
+Benefits Section
+========================================================= -->
+<section class="section-pad">
+    <div class="container text-center">
+        <h2 class="section-title">
+            {{ page.benefits_heading }}
+        </h2>
+        {% if page.benefits_description %}
+            <div class="mx-auto mb-5" style="max-width:900px;">
+                {{ page.benefits_description|richtext }}
+            </div>
+        {% endif %}
+        <div class="row g-0 justify-content-center">
+            {% for benefit in page.benefits %}
+                {% if benefit.block_type == "benefit" %}
+                    <div class="col-md-6 col-lg-4 pb-4">
+                        <div class="feature-tile">
+                            {% if benefit.value.icon %}
+                                <div class="icon-box mx-auto">
+                                    <i class="bi {{ benefit.value.icon }}"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="pt-3">
+                                {{ benefit.value.title }}
+                            </h3>
+                            <p class="small mb-0">
+                                {{ benefit.value.description }}
+                            </p>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div class="col-12">
+                    <p class="text-muted">
+                        Benefits will appear here.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- =========================================================
+Industries
+========================================================= -->
+<section class="section-pad">
+    <div class="container text-center">
+        <h2 class="section-title">
+            {{ page.industries_heading }}
+        </h2>
+        {% if page.industries_description %}
+            <div class="mx-auto mb-5" style="max-width:900px;">
+                {{ page.industries_description|richtext }}
+            </div>
+        {% endif %}
+        <div class="row g-3 justify-content-center">
+            {% for industry in page.industries %}
+                {% if industry.block_type == "industry" %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="industry-card">
+                            {% if industry.value.icon %}
+                                <i class="bi {{ industry.value.icon }}"></i>
+                            {% endif %}
+                            <strong>
+                                {{ industry.value.title }}
+                            </strong>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div class="col-12">
+                    <p class="text-muted">
+                        Industries will appear here.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- =========================================================
+Why Choose Us
+========================================================= -->
+<section id="why-choose" class="section-pad">
+    <div class="container text-center">
+        <h2 class="section-title">
+            {{ page.why_choose_heading }}
+        </h2>
+        {% if page.why_choose_description %}
+            <div class="mx-auto mb-5" style="max-width:900px;">
+                {{ page.why_choose_description|richtext }}
+            </div>
+        {% endif %}
+        <div class="row g-4 text-start">
+            {% for item in page.why_choose_items %}
+                {% if item.block_type == "item" %}
+                    <div class="col-md-6">
+                        <article class="choice-card h-100">
+                            <h3 class="h5">
+                                {{ item.value.title }}
+                            </h3>
+                            <p class="mb-0">
+                                {{ item.value.description }}
+                            </p>
+                        </article>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <div class="col-12">
+                    <p class="text-muted">
+                        Why Choose Us content will appear here.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- =========================================================
+Contact Section
+========================================================= -->
+{% for block in page.contact_section %}
+    {% if block.block_type == "contact" %}
+    <section id="contact" class="section-pad">
+        <div class="container">
+            <div class="contact-wrap">
+                <div class="row g-0">
+                    <!-- Contact Information -->
+                    <div class="col-lg-4">
+                        <div class="contact-dark">
+                            <h2 class="h3">
+                                {{ block.value.heading }}
+                            </h2>
+                            <p>
+                                {{ block.value.description }}
+                            </p>
+                            <ul class="list-unstyled mb-0">
+                                {% if block.value.email %}
+                                <li class="mb-3">
+                                    <i class="bi bi-envelope-fill me-2"></i>
+                                    <span>{{ block.value.email }}</span>
+                                </li>
+                                {% endif %}
+                                {% if block.value.phone %}
+                                <li class="mb-3">
+                                    <i class="bi bi-telephone-fill me-2"></i>
+                                    <span>{{ block.value.phone }}</span>
+                                </li>
+                                {% endif %}
+                                {% if block.value.address_india %}
+                                <li class="mb-3">
+                                    <i class="bi bi-geo-alt-fill me-2"></i>
+                                    <span>{{ block.value.address_india }}</span>
+                                </li>
+                                {% endif %}
+                                {% if block.value.address_usa %}
+                                <li>
+                                    <i class="bi bi-geo-alt-fill me-2"></i>
+                                    <span>{{ block.value.address_usa }}</span>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <div class="col-lg-8">
+                        <div class="p-4 p-lg-5">
+                            <h3 class="h5 mb-4">
+                                {{ block.value.form_heading }}
+                            </h3>
+                            <form method="post" class="contact-form">
+                                {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input
+                                            type="text"
+                                            name="full_name"
+                                            class="form-control"
+                                            placeholder="Full Name"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input
+                                            type="email"
+                                            name="business_email"
+                                            class="form-control"
+                                            placeholder="Business Email"
+                                            required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input
+                                            type="text"
+                                            name="phone_number"
+                                            class="form-control"
+                                            placeholder="Phone Number">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input
+                                            type="text"
+                                            name="service"
+                                            class="form-control"
+                                            value="{{ page.title }}"
+                                            readonly>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea
+                                            rows="5"
+                                            name="message"
+                                            class="form-control"
+                                            placeholder="Tell us about your project"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button
+                                            type="submit"
+                                            class="btn btn-primary w-100">
+                                            {{ block.value.button_text }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+{% endfor %}
+<!-- =========================================================
+FAQ Section
+========================================================= -->
+<section class="section-pad">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">
+                {{ page.faq_heading }}
+            </h2>
+            {% if page.faq_description %}
+                <div class="mx-auto" style="max-width:850px;">
+                    {{ page.faq_description|richtext }}
+                </div>
+            {% endif %}
+        </div>
+        {% if page.faqs %}
+        <div class="accordion" id="faqAccordion">
+            {% for faq in page.faqs %}
+                {% if faq.block_type == "faq" %}
+                <div class="accordion-item">
+                    <h2
+                        class="accordion-header"
+                        id="faq-heading-{{ forloop.counter }}">
+                        <button
+                            class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faq-collapse-{{ forloop.counter }}"
+                            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+                            {{ faq.value.question }}
+                        </button>
+                    </h2>
+                    <div
+                        id="faq-collapse-{{ forloop.counter }}"
+                        class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                        data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            {{ faq.value.answer|richtext }}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

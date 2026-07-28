@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="AI Agents and Voice">
+  <rect width="800" height="450" fill="#1a0a4a"/>
+  <rect x="0" y="350" width="800" height="100" fill="#4B00E0" opacity="0.4"/>
+  <text x="48" y="72" fill="#fff" font-family="Georgia, serif" font-size="26" font-weight="bold">AI Agents &amp; Voice</text>
+  <text x="48" y="108" fill="#E0D0FF" font-family="sans-serif" font-size="15">Next-Gen Communication</text>
+  <rect x="300" y="130" width="200" height="140" rx="24" fill="#4B00E0"/>
+  <circle cx="400" cy="190" r="35" fill="#F0E6FF"/>
+  <path d="M370 250 Q400 280 430 250" stroke="#F0E6FF" stroke-width="3" fill="none"/>
+  <path d="M520 160 L560 140 M520 200 L570 200 M520 240 L560 260" stroke="#F0E6FF" stroke-width="3" stroke-linecap="round"/>
+</svg>

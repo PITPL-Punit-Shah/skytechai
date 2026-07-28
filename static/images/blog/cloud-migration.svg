@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Cloud Migration">
+  <defs>
+    <linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6b2fff"/>
+      <stop offset="100%" stop-color="#050510"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cg)"/>
+  <text x="48" y="72" fill="#fff" font-family="Georgia, serif" font-size="26" font-weight="bold">Cloud Migration</text>
+  <text x="48" y="108" fill="#E0D0FF" font-family="sans-serif" font-size="15">AWS · Azure · GCP</text>
+  <ellipse cx="400" cy="240" rx="160" ry="70" fill="#fff" opacity="0.2"/>
+  <ellipse cx="340" cy="220" rx="90" ry="45" fill="#F0E6FF" opacity="0.35"/>
+  <ellipse cx="460" cy="230" rx="100" ry="50" fill="#F0E6FF" opacity="0.25"/>
+  <path d="M350 300 L400 250 L450 300 L500 260" stroke="#fff" stroke-width="3" fill="none" opacity="0.6"/>
+</svg>

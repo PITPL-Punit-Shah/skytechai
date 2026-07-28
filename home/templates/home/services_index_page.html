@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<!-- ========================================= -->
+<!-- Hero Section -->
+<!-- ========================================= -->
+<div class="page-hero">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item">
+                    <a href="/">Home</a>
+                </li>
+                {% for block in page.hero %}
+                    {% if block.block_type == "hero" %}
+                        <li
+                            class="breadcrumb-item active"
+                            aria-current="page">
+                            {{ block.value.breadcrumb_title }}
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        </nav>
+        <div class="row align-items-end g-4">
+            <!-- Hero Content -->
+            <div class="col-lg-8">
+                {% for block in page.hero %}
+                    {% if block.block_type == "hero" %}
+                        <h1 class="display-5 fw-bold">
+                            {{ block.value.title }}
+                        </h1>
+                        <div class="lead opacity-90 mb-0">
+                            {{ block.value.description|richtext }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <!-- Hero Statistics -->
+            <div class="col-lg-4">
+                <div class="row g-2 services-hero-stats text-center text-lg-end">
+                    {% for stat in page.statistics %}
+                        <div class="col-4">
+                            <div class="stat-number">
+                                {{ stat.value.value }}
+                            </div>
+                            <div class="small opacity-75">
+                                {{ stat.value.label }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ========================================= -->
+<!-- Category Filters -->
+<!-- ========================================= -->
+<section class="py-4 bg-brand-lavender border-bottom">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <a
+                href="{% pageurl page %}"
+                class="service-category-pill {% if not selected_category %}active{% else %}bg-white{% endif %}">
+                All Services
+            </a>
+            {% for category in categories %}
+                <a
+                    href="{% pageurl page %}?category={{ category.slug }}"
+                    class="service-category-pill {% if selected_category == category.slug %}active{% else %}bg-white{% endif %}">
+                    {{ category.title }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            {% if page.intro_label %}
+                <p class="section-label">
+                    {{ page.intro_label }}
+                </p>
+            {% endif %}
+            {% if page.intro_heading %}
+                <h2 class="section-title">
+                    {{ page.intro_heading }}
+                </h2>
+            {% endif %}
+            {% if page.intro_description %}
+                <div class="text-secondary col-lg-8 mx-auto">
+                    {{ page.intro_description|richtext }}
+                </div>
+            {% endif %}
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-list-card reveal-on-scroll reveal-scale is-visible"
+                             style="--reveal-delay:140ms;">
+                        <!-- Service Image -->
+                        {% for block in service.hero %}
+                            {% if block.block_type == "hero" %}
+                                {% if block.value.hero_image %}
+                                    {% image block.value.hero_image fill-600x350 class="card-img-top" alt=service.title %}
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        <div class="p-4">
+                            <!-- Category -->
+                            {% if service.service_category %}
+                                <span class="service-category-pill mb-2">
+                                    {{ service.service_category.title }}
+                                </span>
+                            {% endif %}
+                            <!-- Title -->
+                            <h2 class="h5 mt-2">
+                                <a
+                                    href="{% pageurl service %}"
+                                    class="text-decoration-none text-dark">
+                                    {{ service.title }}
+                                </a>
+                            </h2>
+                            <!-- Description -->
+                              {% for block in page.hero %}
+                                  {% if block.block_type == "hero" %}
+                                    <div class="small text-secondary mb-3">
+                                        {{ block.value.subtitle }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                            {% comment %} <!-- Technologies -->
+                            {% if service.technologies %}
+                                <div class="service-feature-tags mb-3">
+                                    {% for tech in service.technologies %}
+                                        {% if tech.block_type == "technology" %}
+                                            <span>
+                                                {{ tech.value.title }}
+                                            </span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %} {% endcomment %}
+                            <a href="{% pageurl service %}" class="btn btn-outline-brand btn-sm w-100"> View Details<i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light text-center">
+                        No services available.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- Engagement models -->
+<section class="py-5 bg-brand-lavender">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        {% if page.engagement_label %}
+            <span class="section-label">
+                {{ page.engagement_label }}
+            </span>
+        {% endif %}
+        {% if page.engagement_heading %}
+            <h2 class="section-title">
+                {{ page.engagement_heading }}
+            </h2>
+        {% endif %}
+        {% if page.engagement_description %}
+            <div class="text-secondary">
+                {{ page.engagement_description|richtext }}
+            </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {% for model in page.engagement_models %}
+          {% if model.block_type == "model" %}
+          <div class="col-md-4">
+            <div class="values-card text-center">
+              {% if model.value.icon %}
+                  <i class="bi {{ model.value.icon }} text-brand-primary fs-3 mb-2 d-block"></i>
+              {% endif %}
+              <h3 class="h6">{{ model.value.title }}</h3>
+              <p class="small text-secondary mb-0">{{ model.value.description }}</p>
+            </div>
+          </div>
+          {% endif %}
+          {% empty %}
+              <div class="col-12">
+                  <div class="alert alert-light text-center">
+                      No engagement models available.
+                  </div>
+              </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========================================= -->
+<!-- Closing CTA -->
+<!-- ========================================= -->
+{% for block in page.cta_section %}
+    {% if block.block_type == "cta" %}
+        <section class="py-5 text-center bg-primary text-white">
+            <div class="container">
+                {% if block.value.title %}
+                    <h2 class="mb-3">
+                        {{ block.value.title }}
+                    </h2>
+                {% endif %}
+                {% if block.value.description %}
+                    <div class="lead mb-4">
+                        {{ block.value.description|richtext }}
+                    </div>
+                {% endif %}
+                {% if block.value.button_text and block.value.button_link %}
+                    <a
+                        href="{{ block.value.button_link }}"
+                        class="btn btn-light btn-lg">
+                        {{ block.value.button_text }}
+                    </a>
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+{% endfor %}
+{% endblock %}

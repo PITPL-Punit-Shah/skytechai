@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Generative AI">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="50%" stop-color="#4B00E0"/>
+      <stop offset="100%" stop-color="#6b2fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="650" cy="80" r="120" fill="#fff" opacity="0.06"/>
+  <circle cx="120" cy="380" r="90" fill="#F0E6FF" opacity="0.08"/>
+  <text x="48" y="72" fill="#F0E6FF" font-family="Georgia, serif" font-size="28" font-weight="bold">Generative AI</text>
+  <text x="48" y="108" fill="#E0D0FF" font-family="sans-serif" font-size="16" opacity="0.9">Business Transformation</text>
+  <g transform="translate(280, 140)">
+    <polygon points="120,20 220,70 220,170 120,220 20,170 20,70" fill="none" stroke="#F0E6FF" stroke-width="3" opacity="0.8"/>
+    <path d="M120 70 L150 110 L120 150 L90 110 Z" fill="#fff" opacity="0.9"/>
+    <circle cx="200" cy="50" r="8" fill="#F0E6FF"/><circle cx="40" cy="180" r="6" fill="#E0D0FF"/>
+    <path d="M60 100 Q120 60 180 100" stroke="#fff" stroke-width="2" fill="none" opacity="0.5"/>
+  </g>
+</svg>

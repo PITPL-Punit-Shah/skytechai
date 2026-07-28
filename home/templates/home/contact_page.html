@@ -1,0 +1,425 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<!-- ===========================
+Hero Section
+=========================== -->
+<div class="page-hero">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item">
+          <a href="/">Home</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ page.breadcrumb_title }}
+        </li>
+      </ol>
+    </nav>
+    {% if page.hero_badge %}
+    <span class="section-label">
+      {{ page.hero_badge }}
+    </span>
+    {% endif %}
+    <h1 class="display-5 fw-bold">
+      {{ page.hero_title }}
+    </h1>
+    {% if page.hero_description %}
+    <div class="lead opacity-90 col-lg-8 mb-0">
+      {{ page.hero_description|richtext }}
+    </div>
+    {% endif %}
+  </div>
+</div>
+<!-- ===========================
+Quick Information Bar
+=========================== -->
+<div class="contact-quick-bar">
+  <div class="container">
+    <div class="row g-3 text-center text-md-start align-items-center">
+      <!-- Item 1 -->
+      <div class="col-md-4">
+        <i class="bi {{ page.quick_bar_1_icon }} me-2"></i>
+        <strong>
+          {{ page.quick_bar_1_title }}
+        </strong>
+        {{ page.quick_bar_1_description }}
+      </div>
+      <!-- Item 2 -->
+      <div class="col-md-4">
+        <i class="bi {{ page.quick_bar_2_icon }} me-2"></i>
+        <strong>
+          {{ page.quick_bar_2_title }}
+        </strong>
+        {{ page.quick_bar_2_description }}
+      </div>
+      <!-- Item 3 -->
+      <div class="col-md-4">
+        <i class="bi {{ page.quick_bar_3_icon }} me-2"></i>
+        <strong>
+          {{ page.quick_bar_3_title }}
+        </strong>
+        {{ page.quick_bar_3_description }}
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===========================
+Contact Section Starts
+=========================== -->
+<section class="py-5 contact-section">
+  <div class="container">
+    <!-- ========================================= -->
+    <!-- Contact Information Cards -->
+    <!-- ========================================= -->
+    <div class="row g-4 mb-5">
+      <!-- ========================= -->
+      <!-- Email Card -->
+      <!-- ========================= -->
+      <div class="col-md-6 col-lg-3">
+        <div class="contact-info-card text-center text-md-start">
+          <div class="icon-wrap mx-auto mx-md-0 mb-3">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <h3 class="h6">
+            {{ page.email_title }}
+          </h3>
+          {% if page.email_description %}
+          <p class="small text-secondary mb-2">
+            {{ page.email_description }}
+          </p>
+          {% endif %}
+          {% if page.email_address %}
+          <a href="mailto:{{ page.email_address }}" class="fw-semibold text-brand-primary text-decoration-none">
+            {{ page.email_address }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <!-- ========================= -->
+      <!-- Phone Card -->
+      <!-- ========================= -->
+      <div class="col-md-6 col-lg-3">
+        <div class="contact-info-card text-center text-md-start">
+          <div class="icon-wrap mx-auto mx-md-0 mb-3">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <h3 class="h6">
+            {{ page.phone_title }}
+          </h3>
+          {% if page.phone_description %}
+          <p class="small text-secondary mb-2">
+            {{ page.phone_description }}
+          </p>
+          {% endif %}
+          {% if page.phone_number_1 %}
+          <a href="tel:{{ page.phone_number_1|cut:' ' }}" class="d-block fw-semibold text-decoration-none">
+            {{ page.phone_number_1 }}
+          </a>
+          {% endif %}
+          {% if page.phone_number_2 %}
+          <a href="tel:{{ page.phone_number_2|cut:' ' }}" class="d-block fw-semibold text-decoration-none">
+            {{ page.phone_number_2 }}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <!-- ========================= -->
+      <!-- WhatsApp Card -->
+      <!-- ========================= -->
+      <div class="col-md-6 col-lg-3">
+        <div class="contact-info-card text-center text-md-start">
+          <div class="icon-wrap mx-auto mx-md-0 mb-3">
+            <i class="bi bi-whatsapp"></i>
+          </div>
+          <h3 class="h6">
+            {{ page.whatsapp_title }}
+          </h3>
+          {% if page.whatsapp_description %}
+          <p class="small text-secondary mb-2">
+            {{ page.whatsapp_description }}
+          </p>
+          {% endif %}
+          {% if page.whatsapp_number %}
+          <a href="https://wa.me/{{ page.whatsapp_number|cut:' '|cut:'+' }}" class="btn btn-success btn-sm" target="_blank" rel="noopener noreferrer">
+            Chat on WhatsApp
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <!-- ========================= -->
+      <!-- Address Card -->
+      <!-- ========================= -->
+      <div class="col-md-6 col-lg-3">
+        <div class="contact-info-card text-center text-md-start">
+          <div class="icon-wrap mx-auto mx-md-0 mb-3">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <h3 class="h6">
+            {{ page.address_title }}
+          </h3>
+          {% if page.address %}
+          <div class="small text-secondary">
+            {{ page.address|richtext }}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="row g-5">
+      <!-- ========================================= -->
+      <!-- Contact Form -->
+      <!-- ========================================= -->
+      <div class="col-lg-7 order-lg-2">
+        <div class="contact-form-panel">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="icon-wrap mb-0">
+              <i class="bi bi-chat-dots"></i>
+            </div>
+            <div>
+              <h2 class="h4 mb-0">
+                {{ page.form_heading }}
+              </h2>
+              {% if page.form_description %}
+              <p class="small text-secondary mb-0">
+                {{ page.form_description }}
+              </p>
+              {% endif %}
+            </div>
+          </div>
+          <!-- Success Messages -->
+          {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert">
+            </button>
+          </div>
+          {% endfor %}
+          {% endif %}
+          <!-- Form Errors -->
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+          </div>
+          {% endif %}
+          <form method="post" class="contact-form">
+            {% csrf_token %}
+            <div class="row g-3">
+              <!-- Full Name -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Full Name
+                  <span class="text-danger">*</span>
+                </label>
+                {{ form.full_name }}
+                {% if form.full_name.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.full_name.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Email -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Email Address
+                  <span class="text-danger">*</span>
+                </label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.email.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Phone Number
+                  <span class="text-danger">*</span>
+                </label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.phone.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Company -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Company
+                </label>
+                {{ form.company }}
+                {% if form.company.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.company.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Help Type -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  How can we help?
+                  <span class="text-danger">*</span>
+                </label>
+                {{ form.help_type }}
+                {% if form.help_type.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.help_type.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Service -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Service Type
+                  <span class="text-danger">*</span>
+                </label>
+                {{ form.service }}
+                {% if form.service.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.service.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- Project Details -->
+              <div class="col-12">
+                <label class="form-label">
+                  Project Details
+                </label>
+                {{ form.project_details }}
+                {% if form.project_details.errors %}
+                <div class="text-danger small mt-1">
+                  {{ form.project_details.errors }}
+                </div>
+                {% endif %}
+              </div>
+              <!-- NDA -->
+              <div class="col-12">
+                <div class="form-check">
+                  {{ form.nda }}
+                  <label class="form-check-label small text-secondary">
+                    I'd like to discuss an NDA before sharing
+                    sensitive details.
+                  </label>
+                </div>
+              </div>
+              <!-- Submit -->
+              <div class="col-12">
+                <button type="submit" class="btn btn-brand btn-lg w-100">
+                  <i class="bi bi-send me-2"></i>
+                  {{ page.submit_button_text }}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- ========================================= -->
+      <!-- Office Information -->
+      <!-- ========================================= -->
+      <div class="col-lg-5 order-lg-1">
+        {% if page.office_heading %}
+        <p class="section-label">
+          Locations
+        </p>
+        <h2 class="section-title h4 mb-4">
+          {{ page.office_heading }}
+        </h2>
+        {% endif %}
+        <!-- Office Map Card -->
+        <div class="contact-map-placeholder mb-4">
+          <div>
+            <i class="bi bi-geo-alt-fill text-brand-primary display-4 mb-2 d-block"></i>
+            {% if page.office_map_heading %}
+            <strong>
+              {{ page.office_map_heading }}
+            </strong>
+            {% endif %}
+            {% if page.office_map_description %}
+            <div class="small text-secondary mt-2">
+              {{ page.office_map_description|richtext }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <!-- Office Description -->
+        {% if page.office_description %}
+        <div class="mb-4">
+          {{ page.office_description|richtext }}
+        </div>
+        {% endif %}
+        <!-- Office Address -->
+        {% if page.office_address %}
+        <div class="mb-4">
+          {{ page.office_address|richtext }}
+        </div>
+        {% endif %}
+        <!-- ========================================= -->
+        <!-- What Happens Next -->
+        <!-- ========================================= -->
+        <div class="p-4 bg-brand-lavender rounded-4">
+          <h3 class="h6 mb-3">
+            {{ page.process_heading }}
+          </h3>
+          <ol class="small text-secondary mb-0 ps-3">
+            {% if page.process_step_1 %}
+            <li class="mb-2">
+              {{ page.process_step_1 }}
+            </li>
+            {% endif %}
+            {% if page.process_step_2 %}
+            <li class="mb-2">
+              {{ page.process_step_2 }}
+            </li>
+            {% endif %}
+            {% if page.process_step_3 %}
+            <li class="mb-2">
+              {{ page.process_step_3 }}
+            </li>
+            {% endif %}
+            {% if page.process_step_4 %}
+            <li>
+              {{ page.process_step_4 }}
+            </li>
+            {% endif %}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========================================= -->
+<!-- Bottom CTA -->
+<!-- ========================================= -->
+<section class="py-5 bg-brand-lavender">
+  <div class="container">
+    <div class="cta-band text-center">
+      {% if page.cta_title %}
+      <h2 class="h5 fw-bold mb-2">
+        {{ page.cta_title }}
+      </h2>
+      {% endif %}
+      {% if page.cta_description %}
+      <div class="mb-4 opacity-90">
+        {{ page.cta_description|richtext }}
+      </div>
+      {% endif %}
+      {% if page.cta_phone %}
+      <a href="tel:{{ page.cta_phone|cut:' ' }}" class="btn btn-light me-2">
+        <i class="bi bi-telephone me-2"></i>
+        {{ page.cta_phone }}
+      </a>
+      {% endif %}
+      {% if page.cta_whatsapp %}
+      <a href="https://wa.me/{{ page.cta_whatsapp|cut:' '|cut:'+' }}" class="btn btn-outline-light" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-whatsapp me-2"></i>
+        WhatsApp
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

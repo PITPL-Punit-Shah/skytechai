@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<section class="blog-detail-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="/" class="text-dark">Home</a></li>
+        {% if page.get_parent %}
+        <li class="breadcrumb-item">
+          <a href="{% pageurl page.get_parent %}" class="text-dark">
+            {{ page.breadcrumb_title|default:"Blog" }}
+          </a>
+        </li>
+        {% endif %}
+        <li class="breadcrumb-item active text-secondary" aria-current="page">
+          {{ page.title }}
+        </li>
+      </ol>
+    </nav>
+    {% if page.hero_badge %}
+        <span class="badge bg-brand-lavender text-brand-primary mb-3">
+            {{ page.hero_badge }}
+        </span>
+    {% endif %}
+    <h1 class="display-6 fw-bold col-lg-10">{{ page.title }}</h1>
+    <div class="blog-meta d-flex flex-wrap gap-4 mt-4">
+      {% if page.publish_date %}
+      <span>
+        <i class="bi bi-calendar3 me-1"></i>
+        {{ page.publish_date|date:"F d, Y" }}
+      </span>
+      {% endif %}
+      {% if page.read_time %}
+      <span>
+        <i class="bi bi-clock me-1"></i>
+        {{ page.read_time }}
+      </span>
+      {% endif %}
+      {% if page.author_name %}
+      <span>
+        <i class="bi bi-person me-1"></i>
+        {{ page.author_name }}
+        {% if page.author_designation %}
+        • {{ page.author_designation }}
+        {% endif %}
+      </span>
+      {% endif %}
+      {% if page.category_fk%}
+      <span>
+          <i class="bi bi-folder2-open me-1"></i>
+          {{ page.category_fk.name }}
+      </span>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<!-- ===================================================== -->
+<!-- Blog Content -->
+<!-- ===================================================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8 ">
+        {% if page.featured_svg %}
+            <img
+                src="{{ page.featured_svg.file.url }}"
+                alt="{{ page.title }}"
+                class="blog-detail-featured-img w-100 mb-4"
+            >
+        {% endif %}
+        <!-- ========================================= -->
+        <!-- Blog Content -->
+        <!-- ========================================= -->
+        <article class="blog-detail-content text-secondary p-4">
+          {% if page.excerpt %}
+          <div class="lead text-dark mb-4">
+            {{ page.excerpt|richtext }}
+          </div>
+          {% endif %}
+          {% if page.body %}
+          {{ page.body|richtext }}
+          {% endif %}
+        </article>
+        <!-- ========================================= -->
+        <!-- Author Box -->
+        <!-- ========================================= -->
+        {% if page.author_name %}
+          <div class="author-box">
+            {% if page.author_photo %}
+            <div class="author-image">
+              {% image page.author_photo fill-120x120 class="rounded-circle" %}
+            </div>
+            {% else %}
+            <div class="author-avatar">
+              {{ page.author_name|slice:":2"|upper }}
+            </div>
+            {% endif %}
+            <div>
+              <strong>{{ page.author_name }}</strong>
+              {% if page.author_designation %}
+              <div class="small text-secondary">
+                {{ page.author_designation }}
+              </div>
+              {% endif %}
+              {% if page.author_bio %}
+              <div class="small text-secondary mb-0 mt-1">
+                {{ page.author_bio|richtext }}
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+        <!-- ========================================= -->
+        <!-- Blog Tags (Future Ready) -->
+        <!-- ========================================= -->
+        {% if page.tags.all %}
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% for tag in page.tags.all %}
+          <span class="tech-pill">
+            {{ tag }}
+          </span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <!-- ========================================= -->
+      <!-- Sidebar Starts -->
+      <!-- ========================================= -->
+      <aside class="col-lg-4 blog-sidebar">
+        <!-- ========================================= -->
+        <!-- Recent Posts -->
+        <!-- ========================================= -->
+        <div class="card mb-4 shadow-sm border-0">
+          <div class="card-body p-4">
+            <h2 class="h5 mb-4">
+              Recent Posts
+            </h2>
+            {% if recent_posts %}
+            <ul class="list-unstyled mb-0">
+              {% for post in recent_posts %}
+              <li class="{% if not forloop.last %}mb-4 pb-3 border-bottom{% endif %}">
+                <a href="{% pageurl post %}" class="text-decoration-none text-dark fw-semibold">
+                  {{ post.title }}
+                </a>
+                <div class="blog-meta small text-secondary mt-1">
+                  {% if post.publish_date %}
+                  <i class="bi bi-calendar3 me-1"></i>
+                  {{ post.publish_date|date:"M d, Y" }}
+                  {% endif %}
+                  {% if post.read_time %}
+                  <span class="ms-2">
+                    <i class="bi bi-clock me-1"></i>
+                    {{ post.read_time }}
+                  </span>
+                  {% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-secondary small mb-0">
+              No recent posts available.
+            </p>
+            {% endif %}
+          </div>
+        </div>
+        <!-- ========================================= -->
+        <!-- Call To Action -->
+        <!-- ========================================= -->
+        <div class="card bg-brand-lavender border-0">
+          <div class="card-body p-4 text-center">
+            {% if page.cta_heading %}
+            <h2 class="h6">
+              {{ page.cta_heading }}
+            </h2>
+            {% endif %}
+            {% if page.cta_description %}
+            <div class="small text-secondary">
+              {{ page.cta_description|richtext }}
+            </div>
+            {% endif %}
+            {% if page.cta_button_url %}
+            <a href="{{ page.cta_button_url }}" class="btn btn-brand btn-sm w-100">
+              {{ page.cta_button_text|default:"Get Started" }}
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<!-- ===================================================== -->
+<!-- Related Articles -->
+<!-- ===================================================== -->
+<section class="py-5 bg-brand-lavender">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h4 fw-bold mb-0">
+        Related Articles
+      </h2>
+      {% if page.get_parent %}
+      <a href="{% pageurl page.get_parent %}" class="btn btn-outline-brand btn-sm">
+        View All
+      </a>
+      {% endif %}
+    </div>
+    {% if related_articles %}
+    <div class="row g-4">
+      {% for article in related_articles %}
+      <div class="col-lg-4 col-md-6">
+        <article class="card blog-list-card h-100 shadow-sm border-0">
+          {% if article.featured_image %}
+          <a href="{% pageurl article %}">
+            {% image article.featured_image fill-600x350 class="card-img-top blog-thumb-img" %}
+          </a>
+          {% endif %}
+          <div class="card-body d-flex flex-column">
+            {% if article.category %}
+            <span class="badge bg-brand-lavender text-brand-primary mb-2">
+              {{ article.category }}
+            </span>
+            {% endif %}
+            <h3 class="h5">
+              <a href="{% pageurl article %}" class="text-decoration-none text-dark">
+                {{ article.title }}
+              </a>
+            </h3>
+            {% if article.excerpt %}
+            <div class="small text-secondary mb-3">
+              {{ article.excerpt|richtext|truncatewords_html:20 }}
+            </div>
+            {% endif %}
+            <div class="blog-meta mt-auto">
+              {% if article.publish_date %}
+              <span>
+                <i class="bi bi-calendar3 me-1"></i>
+                {{ article.publish_date|date:"M d, Y" }}
+              </span>
+              {% endif %}
+              {% if article.read_time %}
+              <span class="ms-3">
+                <i class="bi bi-clock me-1"></i>
+                {{ article.read_time }}
+              </span>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <h4>
+        No Related Articles Found
+      </h4>
+      <p class="text-secondary mb-0">
+        Please check back later for more articles.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

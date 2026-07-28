@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="AI Personalization">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0E6FF"/>
+      <stop offset="100%" stop-color="#4B00E0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <text x="48" y="72" fill="#050510" font-family="Georgia, serif" font-size="26" font-weight="bold">AI Personalization</text>
+  <text x="48" y="108" fill="#050510" font-family="sans-serif" font-size="15" opacity="0.75">Customer Experience</text>
+  <circle cx="520" cy="220" r="100" fill="#fff" opacity="0.25"/>
+  <circle cx="480" cy="200" r="45" fill="#4B00E0" opacity="0.9"/>
+  <circle cx="580" cy="200" r="35" fill="#050510" opacity="0.8"/>
+  <circle cx="540" cy="280" r="30" fill="#4B00E0" opacity="0.6"/>
+  <path d="M200 300 L320 220 L440 280 L560 200" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

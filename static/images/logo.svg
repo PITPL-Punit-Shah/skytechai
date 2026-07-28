@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="hexFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0E6FF"/>
+      <stop offset="50%" stop-color="#E0D0FF"/>
+      <stop offset="100%" stop-color="#F0E6FF"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="url(#hexFill)" stroke="#4B00E0" stroke-width="3"/>
+  <path d="M32 18 L38 28 L32 38 L26 28 Z" fill="#050510"/>
+  <path d="M32 22 L35 28 L32 34 L29 28 Z" fill="#4B00E0" opacity="0.3"/>
+</svg>

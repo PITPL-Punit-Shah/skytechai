@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<div class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item">
+          <a href="/">Home</a>
+        </li>
+        <li class="breadcrumb-item active">
+          {{ page.title }}
+        </li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold">
+      {{ page.hero_title }}
+    </h1>
+    <div class="lead opacity-90 col-lg-8">
+      {{ page.hero_description|richtext }}
+    </div>
+  </div>
+</div>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+          <form method="get" action="/blog/">
+              <div class="row g-3 align-items-center">
+                  <div class="col-lg-8">
+                    <div class="input-group input-group-lg">
+                        <button
+                            class="input-group-text bg-white border-end-0"
+                            type="submit"
+                            aria-label="Search">
+                            <i class="bi bi-search text-muted"></i>
+                        </button>
+                        <input
+                            type="search"
+                            class="form-control border-start-0"
+                            placeholder="Search articles..."
+                            aria-label="Search blog"
+                            name="q"
+                            value="{{ search }}">
+                    </div>
+                  </div>
+
+                  <div class="col-lg-4">
+                      <select
+                          name="category_fk"
+                          class="form-select form-select-lg"
+                          onchange="this.form.submit()">
+
+                          <option value="">All Categories</option>
+
+                          {% for category in categories %}
+                              <option value="{{ category.slug }}"
+                                  {% if selected_category == category.slug %}selected{% endif %}>
+                                  {{ category.name }}
+                              </option>
+                          {% endfor %}
+                      </select>
+                  </div>
+
+              </div>
+          </form>
+        </div>
+    </div>
+    {% if featured_post %}
+    <article class="card blog-list-card mb-5 overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5">
+          <a href="{% pageurl featured_post %}">
+            {% if featured_post.featured_svg %}
+            <img src="{{ featured_post.featured_svg.file.url }}" class="blog-thumb-img" alt="{{ featured_post.title }}">
+            {% endif %}
+          </a>
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4 p-lg-5">
+            <span class="badge bg-brand-primary">
+              Featured
+            </span>
+            {% if featured_post.category_fk %}
+            <span class="badge bg-brand-lavender text-brand-primary">
+              {{ featured_post.category_fk.name }}
+            </span>
+            {% endif %}
+            <h2 class="h4 mt-3">
+              <a href="{% pageurl featured_post %}" class="text-decoration-none text-dark">
+                {{ featured_post.title }}
+              </a>
+            </h2>
+            {% if featured_post.excerpt %}
+            <div>
+              {{ featured_post.excerpt|richtext }}
+            </div>
+            {% endif %}
+            <div class="blog-meta d-flex flex-wrap gap-3 align-items-center">
+              {% if featured_post.publish_date %}
+                <span>
+                  <i class="bi bi-calendar3 me-1"></i>
+                  {{ featured_post.publish_date|date:"F d, Y" }}
+                </span>
+              {% endif %}
+              {% if featured_post.read_time %}
+              <span><i class="bi bi-clock me-1"></i> {{ featured_post.read_time }}</span>
+              {% endif %}
+              {% if featured_post.author_name %}
+              <span><i class="bi bi-person me-1"></i> {{ featured_post.author_name }}</span>
+              {% endif %}
+            </div>
+            <a href="{% pageurl featured_post %}" class="btn btn-brand mt-4">
+              Read Article
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endif %}
+    <p><strong>Total Results:</strong> {{ posts.paginator.count }}</p>
+    <div class="row g-4">
+      {% for post in posts %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card blog-list-card h-100">
+          <a href="{% pageurl post %}">
+            {% if post.featured_svg %}
+            <img src="{{ post.featured_svg.file.url }}" class="blog-thumb-img" alt="{{ post.title }}">
+            {% endif %}
+          </a>
+          <div class="card-body">
+            {% if post.category_fk %}
+            <span class="badge bg-brand-lavender text-brand-primary mb-2">
+              {{ post.category_fk.name }}
+            </span>
+            {% endif %}
+            <h3 class="h6">
+              <a href="{% pageurl post %}" class="text-decoration-none text-dark">
+                {{ post.title }}
+              </a>
+            </h3>
+            {% if post.excerpt %}
+            <div class="small text-secondary">
+              {{ post.excerpt|richtext|truncatewords_html:20 }}
+            </div>
+            {% endif %}
+            <div class="blog-meta mt-3">
+              {% if post.publish_date %}
+              {{ post.publish_date|date:"M d, Y" }}
+              {% endif %}
+              •
+              {{ post.read_time }}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          No blog posts found.
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if posts.has_other_pages %}
+    <nav class="mt-5">
+      <ul class="pagination justify-content-center">
+        {% if posts.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ posts.previous_page_number }}">
+            Previous
+          </a>
+        </li>
+        {% endif %}
+        {% for num in posts.paginator.page_range %}
+        <li class="page-item {% if posts.number == num %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}">
+            {{ num }}
+          </a>
+        </li>
+        {% endfor %}
+        {% if posts.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ posts.next_page_number }}">
+            Next
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
