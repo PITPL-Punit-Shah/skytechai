@@ -1,32 +1,65 @@
-from django.db import models
-from django.core.paginator import Paginator
-from django.db.models import Q
-from wagtail.search import index
+# ==========================================================
+# Django Imports
+# ==========================================================
+
 from django.conf import settings
-from django.core.mail import send_mail
 from django.contrib import messages
+from django.core.mail import send_mail
+from django.core.paginator import Paginator
+from django.db import models
+from django.db.models import Q
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
-from wagtail.images.models import Image
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
+
+# ==========================================================
+# ModelCluster
+# ==========================================================
+
 from modelcluster.fields import ParentalKey
+
+# ==========================================================
+# Wagtail Imports
+# ==========================================================
+
+from wagtail.search import index
 from wagtail.models import Page, Orderable
-from wagtail.models import Page
-from wagtail.fields import RichTextField
+from wagtail.fields import RichTextField, StreamField
+from wagtail.images import get_image_model_string
+from wagtail.images.models import Image
 from wagtail.documents import get_document_model
-from wagtail.fields import StreamField
+
 from wagtail.admin.panels import (
     FieldPanel,
     InlinePanel,
     MultiFieldPanel,
 )
-from wagtail.models import (
-    Page,
-    Orderable,
-)
+
+from wagtail.snippets.models import register_snippet
+
+# ==========================================================
+# Local Imports
+# ==========================================================
+
+from .forms import ContactForm
+
 from .blocks import (
     HeroSectionBlock,
+    HomeHeroSlideBlock,
+    ServicesHeroBlock,
+
     StatisticBlock,
     IntroSectionBlock,
+    MissionVisionSectionBlock,
+    DevelopmentProcessBlock,
+    TechnologyStackSectionBlock,
+    HireDevelopersBlock,
+    IndustriesSectionBlock,
+    ClientsSectionBlock,
+    TestimonialsSectionBlock,
+    FAQSectionBlock,
+
     ConsultationFormBlock,
     ServiceCardBlock,
     TechnologyBlock,
@@ -36,19 +69,21 @@ from .blocks import (
     FAQBlock,
     CTASectionBlock,
     ContactSectionBlock,
-    ServicesHeroBlock,
-    StatisticBlock,
     CategoryBlock,
     EngagementModelBlock,
-    CTASectionBlock,
 )
 
-from wagtail.snippets.models import register_snippet
+# ==========================================================
+# Blog Category Snippet
+# ==========================================================
 
-from .forms import ContactForm
 
 @register_snippet
 class BlogCategory(models.Model):
+    """
+    Blog Categories
+    """
+
     name = models.CharField(
         max_length=150,
         unique=True,
@@ -70,6 +105,12 @@ class BlogCategory(models.Model):
 
     def __str__(self):
         return self.name
+
+
+# ==========================================================
+# Service Category Snippet
+# ==========================================================
+
 
 @register_snippet
 class ServiceCategory(models.Model):
@@ -97,21 +138,508 @@ class ServiceCategory(models.Model):
     ]
 
     class Meta:
-        ordering = ["sort_order", "title"]
+        ordering = [
+            "sort_order",
+            "title",
+        ]
         verbose_name = "Service Category"
         verbose_name_plural = "Service Categories"
 
     def __str__(self):
         return self.title
-    
+
+# ==========================================================
+# Home Page
+# ==========================================================
+
 class HomePage(Page):
+    """
+    Homepage of the website.
+    """
+
+    template = "home/home_page.html"
+
+    parent_page_types = []
 
     subpage_types = [
         "home.AboutPage",
         "home.ServicesIndexPage",
         "home.BlogIndexPage",
         "home.ContactPage",
+        # "home.TeamPage",
+        # "home.PortfolioPage",
     ]
+
+    # ==========================================================
+    # Hero Slider
+    # ==========================================================
+
+    hero = StreamField(
+        [
+            (
+                "slide",
+                HomeHeroSlideBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Hero Slides",
+        help_text="Homepage Hero Carousel",
+    )
+
+    # ==========================================================
+    # Hero Statistics
+    # ==========================================================
+
+    statistics = StreamField(
+        [
+            (
+                "statistic",
+                StatisticBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Hero Statistics",
+        help_text="Homepage Trust Statistics",
+    )
+    # ==========================================================
+    # Introduction
+    # ==========================================================
+
+    introduction = StreamField(
+        [
+            (
+                "intro",
+                IntroSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Introduction",
+        help_text="Homepage Introduction Section",
+    )
+    # ==========================================================
+    # Mission & Vision
+    # ==========================================================
+
+    mission_vision = StreamField(
+        [
+            (
+                "mission_vision",
+                MissionVisionSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Mission & Vision",
+    )
+    # ==========================================================
+    # Development Process
+    # ==========================================================
+
+    development_process = StreamField(
+        [
+            (
+                "development_process",
+                DevelopmentProcessBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Development Process",
+        help_text="Development Process Section",
+    )
+
+    # ==========================================================
+    # Technology Stack
+    # ==========================================================
+
+    technology_stack = StreamField(
+        [
+            (
+                "technology_stack",
+                TechnologyStackSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Technology Stack",
+        help_text="Technology Categories & Technologies",
+    )
+
+    # ==========================================================
+    # Hire Developers
+    # ==========================================================
+
+    hire_developers = StreamField(
+        [
+            (
+                "hire_developers",
+                HireDevelopersBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Hire Developers",
+        help_text="Hire Developers Section",
+    )
+
+    # ==========================================================
+    # Industries
+    # ==========================================================
+
+    industries = StreamField(
+        [
+            (
+                "industries",
+                IndustriesSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Industries",
+        help_text="Industries We Serve",
+    )
+
+    # ==========================================================
+    # Clients
+    # ==========================================================
+
+    clients = StreamField(
+        [
+            (
+                "clients",
+                ClientsSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Clients",
+        help_text="Client Logos",
+    )
+
+    # ==========================================================
+    # Testimonials
+    # ==========================================================
+
+    testimonials = StreamField(
+        [
+            (
+                "testimonials",
+                TestimonialsSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="Testimonials",
+        help_text="Client Testimonials",
+    )
+    # ==========================================================
+    # Latest Blogs
+    # ==========================================================
+
+    blogs_label = models.CharField(
+        max_length=100,
+        default="Latest Articles",
+    )
+
+    blogs_heading = models.CharField(
+        max_length=255,
+        default="Latest Blogs & Insights",
+    )
+
+    blogs_description = RichTextField(
+        blank=True,
+    )
+
+    blogs_button_text = models.CharField(
+        max_length=100,
+        default="View All Blogs",
+    )
+
+    blogs_button_page = models.ForeignKey(
+        "wagtailcore.Page",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+
+    # ==========================================================
+    # FAQ
+    # ==========================================================
+
+    faq = StreamField(
+        [
+            (
+                "faq",
+                FAQSectionBlock(),
+            ),
+        ],
+        use_json_field=True,
+        blank=True,
+        verbose_name="FAQ",
+        help_text="Frequently Asked Questions",
+    )
+
+    # ==========================================================
+    # Contact Preview
+    # ==========================================================
+
+    contact_heading = models.CharField(
+        max_length=255,
+        default="Let's Build Something Amazing Together",
+    )
+
+    contact_description = RichTextField(
+        blank=True,
+    )
+
+    contact_page = models.ForeignKey(
+        "home.ContactPage",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Select the Contact Page to display on the homepage.",
+    )
+    # ==========================================================
+    # Wagtail Admin Panels
+    # ==========================================================
+
+    content_panels = Page.content_panels + [
+
+        ######################################################
+        # Hero Slider
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("hero"),
+            ],
+            heading="Hero Slider",
+        ),
+
+        ######################################################
+        # Hero Statistics
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("statistics"),
+            ],
+            heading="Hero Statistics",
+        ),
+
+        ######################################################
+        # Introduction
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("introduction"),
+            ],
+            heading="Introduction Section",
+        ),
+
+        ######################################################
+        # Mission & Vision
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("mission_vision"),
+            ],
+            heading="Mission & Vision",
+        ),
+
+        ######################################################
+        # Development Process
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("development_process"),
+            ],
+            heading="Development Process",
+        ),
+
+        ######################################################
+        # Technology Stack
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("technology_stack"),
+            ],
+            heading="Technology Stack",
+        ),
+
+        ######################################################
+        # Hire Developers
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("hire_developers"),
+            ],
+            heading="Hire Developers",
+        ),
+
+        ######################################################
+        # Industries
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("industries"),
+            ],
+            heading="Industries",
+        ),
+
+        ######################################################
+        # Clients
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("clients"),
+            ],
+            heading="Clients",
+        ),
+
+        ######################################################
+        # Testimonials
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("testimonials"),
+            ],
+            heading="Testimonials",
+        ),
+
+        ######################################################
+        # Latest Blogs
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("blogs_label"),
+                FieldPanel("blogs_heading"),
+                FieldPanel("blogs_description"),
+                FieldPanel("blogs_button_text"),
+                FieldPanel("blogs_button_page"),
+            ],
+            heading="Latest Blogs",
+        ),
+
+        ######################################################
+        # FAQ
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("faq"),
+            ],
+            heading="Frequently Asked Questions",
+        ),
+
+        ######################################################
+        # Contact Preview
+        ######################################################
+
+        MultiFieldPanel(
+            [
+                FieldPanel("contact_heading"),
+                FieldPanel("contact_description"),
+                FieldPanel("contact_page"),
+            ],
+            heading="Contact Preview",
+        ),
+    ]
+    # ==========================================================
+    # Promote Panels
+    # ==========================================================
+
+    promote_panels = Page.promote_panels
+
+    # ==========================================================
+    # Settings Panels
+    # ==========================================================
+
+    settings_panels = Page.settings_panels
+
+    # ==========================================================
+    # Search Fields
+    # ==========================================================
+
+    search_fields = Page.search_fields + [
+
+        index.SearchField(
+            "title",
+            boost=5,
+        ),
+
+        index.AutocompleteField(
+            "title",
+        ),
+
+        index.SearchField(
+            "blogs_heading",
+        ),
+
+        index.SearchField(
+            "contact_heading",
+        ),
+    ]
+    # ==========================================================
+    # Helper Properties
+    # ==========================================================
+
+    @property
+    def card_image(self):
+        """
+        Returns the homepage card image.
+
+        Uses the first hero slide image.
+        """
+
+        if self.hero:
+            for block in self.hero:
+                if block.block_type == "slide":
+                    hero_image = block.value.get("hero_image")
+                    if hero_image:
+                        return hero_image
+
+        return None
+
+    @property
+    def card_description(self):
+        """
+        Returns a short description for homepage cards.
+        Falls back to the Introduction description.
+        """
+
+        if self.introduction:
+            for block in self.introduction:
+                if block.block_type == "intro":
+                    description = block.value.get("description")
+
+                    if description:
+                        return Truncator(
+                            strip_tags(str(description))
+                        ).chars(160)
+
+        return ""
+    # ==========================================================
+    # Meta
+    # ==========================================================
+
+    class Meta:
+        verbose_name = "Home Page"
+        verbose_name_plural = "Home Pages"
 
 class AboutPage(Page):
     """
@@ -141,7 +669,11 @@ class AboutPage(Page):
 
     hero_description = RichTextField(
         blank=True,
-        features=["bold", "italic", "link"]
+        features=[
+            "bold",
+            "italic",
+            "link",
+        ]
     )
 
     hero_background_image = models.ForeignKey(
@@ -194,52 +726,6 @@ class AboutPage(Page):
         blank=True,
         default="Gandhinagar & Ahmedabad, Gujarat, India"
     )
-
-    # =====================================================
-    # SEO
-    # =====================================================
-
-    # seo_title = models.CharField(
-    #     max_length=70,
-    #     blank=True
-    # )
-
-    # seo_description = models.TextField(
-    #     blank=True
-    # )
-
-    # seo_keywords = models.CharField(
-    #     max_length=255,
-    #     blank=True
-    # )
-
-    # =====================================================
-    # PAGE SETTINGS
-    # =====================================================
-
-    class Meta:
-        verbose_name = "About Page"
-        verbose_name_plural = "About Pages"
-
-    def get_context(self, request):
-        context = super().get_context(request)
-
-        return context
-
-    # @property
-    # def meta_title(self):
-    #     return self.seo_title or self.title
-
-    # @property
-    # def meta_description(self):
-    #     if self.seo_description:
-    #         return self.seo_description
-
-    #     return self.search_description or ""
-
-    def __str__(self):
-        return self.title
-    
     # =====================================================
     # MISSION & VISION
     # =====================================================
@@ -289,6 +775,7 @@ class AboutPage(Page):
     vision_content = RichTextField(
         blank=True,
     )
+
     # =====================================================
     # CORE VALUES SECTION
     # =====================================================
@@ -324,6 +811,7 @@ class AboutPage(Page):
     timeline_description = RichTextField(
         blank=True,
     )
+
     # =====================================================
     # WHY CHOOSE US
     # =====================================================
@@ -393,7 +881,6 @@ class AboutPage(Page):
         blank=True,
         default="careers@skytechai.com",
     )
-
     # =====================================================
     # WAGTAIL ADMIN PANELS
     # =====================================================
@@ -594,6 +1081,7 @@ class AboutPage(Page):
 class AboutStatistic(Orderable):
     """
     Statistics shown in the About Page.
+
     Example:
     15+ Years Experience
     """
@@ -630,7 +1118,7 @@ class AboutStatistic(Orderable):
 
     def __str__(self):
         return f"{self.number} - {self.title}"
-    
+
 # ============================================================
 # CORE VALUES
 # ============================================================
@@ -719,7 +1207,7 @@ class CompanyTimeline(Orderable):
 
     def __str__(self):
         return f"{self.year} - {self.title}"
-    
+
 # ============================================================
 # WHY CHOOSE US
 # ============================================================
@@ -827,7 +1315,7 @@ class TeamMember(Orderable):
         verbose_name_plural = "Team Members"
 
     def __str__(self):
-        return self.name    
+        return self.name
 
 # ============================================================
 # CULTURE FEATURES
@@ -867,7 +1355,7 @@ class CultureFeature(Orderable):
 
     def __str__(self):
         return self.title
-    
+
 # ============================================================
 # CERTIFICATIONS
 # ============================================================
@@ -907,7 +1395,7 @@ class Certification(Orderable):
 
     def __str__(self):
         return self.name
-    
+
 class ServicesIndexPage(Page):
     """
     Parent page for all Service Pages.
@@ -968,6 +1456,7 @@ class ServicesIndexPage(Page):
         blank=True,
         help_text="Introduction description displayed below the heading.",
     )
+
     ####################################################
     # Categories
     ####################################################
@@ -1023,7 +1512,6 @@ class ServicesIndexPage(Page):
         blank=True,
         help_text="Closing Call To Action section.",
     )
-
     ####################################################
     # Wagtail Admin Panels
     ####################################################
@@ -1165,6 +1653,7 @@ class ServicesIndexPage(Page):
         ),
 
     ]
+
     ####################################################
     # Helper Properties
     ####################################################
@@ -1246,6 +1735,7 @@ class ServicesIndexPage(Page):
         """
 
         return self.engagement_model_count > 0
+
     ####################################################
     # Page Context
     ####################################################
@@ -1433,14 +1923,24 @@ class ServicesIndexPage(Page):
 
         return context
 
+    ####################################################
+    # Meta
+    ####################################################
+
+    class Meta:
+        verbose_name = "Services Index Page"
+        verbose_name_plural = "Services Index Pages"
+
 class ServicePage(Page):
     template = "home/service_page.html"
 
     parent_page_types = ["home.ServicesIndexPage"]
 
-    ##############################
+    subpage_types = []
+
+    ####################################################
     # Category
-    ##############################
+    ####################################################
 
     service_category = models.ForeignKey(
         "home.ServiceCategory",
@@ -1449,23 +1949,35 @@ class ServicePage(Page):
         blank=True,
         related_name="services",
     )
-    
-    subpage_types = []
 
-    ##############################
+    ####################################################
+    # Homepage Card
+    ####################################################
+
+    service_card_image = models.ForeignKey(
+        get_image_model_string(),
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        help_text="Optional homepage card image. If empty, Hero image will be used.",
+    )
+
+    ####################################################
     # Hero
-    ##############################
+    ####################################################
 
     hero = StreamField(
         [
             ("hero", HeroSectionBlock()),
         ],
+        use_json_field=True,
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Statistics
-    ##############################
+    ####################################################
 
     statistics = StreamField(
         [
@@ -1475,9 +1987,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Introduction
-    ##############################
+    ####################################################
 
     introduction = StreamField(
         [
@@ -1487,9 +1999,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Consultation Form
-    ##############################
+    ####################################################
 
     consultation_form = StreamField(
         [
@@ -1499,9 +2011,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Services
-    ##############################
+    ####################################################
 
     services_heading = models.CharField(
         max_length=255,
@@ -1520,9 +2032,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Technologies
-    ##############################
+    ####################################################
 
     technologies_heading = models.CharField(
         max_length=255,
@@ -1541,9 +2053,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Benefits
-    ##############################
+    ####################################################
 
     benefits_heading = models.CharField(
         max_length=255,
@@ -1562,9 +2074,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Industries
-    ##############################
+    ####################################################
 
     industries_heading = models.CharField(
         max_length=255,
@@ -1583,15 +2095,14 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
+    ####################################################
     # Why Choose Us
-    ##############################
+    ####################################################
 
     why_choose_heading = models.CharField(
         max_length=255,
         default="Why Choose Sky Tech AI",
     )
-
     why_choose_description = RichTextField(
         blank=True,
     )
@@ -1604,9 +2115,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
-    # CTA
-    ##############################
+    ####################################################
+    # CTA Section
+    ####################################################
 
     cta_section = StreamField(
         [
@@ -1616,9 +2127,9 @@ class ServicePage(Page):
         blank=True,
     )
 
-    ##############################
-    # Contact
-    ##############################
+    ####################################################
+    # Contact Section
+    ####################################################
 
     contact_section = StreamField(
         [
@@ -1627,42 +2138,48 @@ class ServicePage(Page):
         use_json_field=True,
         blank=True,
     )
-
-    #############################################
+    ####################################################
     # Wagtail Admin Panels
-    #############################################
+    ####################################################
 
     content_panels = Page.content_panels + [
+
         MultiFieldPanel(
             [
                 FieldPanel("service_category"),
+                FieldPanel("service_card_image"),
             ],
-            heading="Service Category",
+            heading="Service Information",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("hero"),
             ],
             heading="Hero Section",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("statistics"),
             ],
             heading="Statistics",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("introduction"),
             ],
             heading="Introduction",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("consultation_form"),
             ],
             heading="Consultation Form",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("services_heading"),
@@ -1671,6 +2188,7 @@ class ServicePage(Page):
             ],
             heading="Services",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("technologies_heading"),
@@ -1679,6 +2197,7 @@ class ServicePage(Page):
             ],
             heading="Technologies",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("benefits_heading"),
@@ -1687,6 +2206,7 @@ class ServicePage(Page):
             ],
             heading="Benefits",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("industries_heading"),
@@ -1695,6 +2215,7 @@ class ServicePage(Page):
             ],
             heading="Industries",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("why_choose_heading"),
@@ -1703,35 +2224,28 @@ class ServicePage(Page):
             ],
             heading="Why Choose Us",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("cta_section"),
             ],
             heading="Call To Action",
         ),
+
         MultiFieldPanel(
             [
                 FieldPanel("contact_section"),
             ],
-            heading="Contact",
+            heading="Contact Section",
         ),
-        # MultiFieldPanel(
-        #     [
-        #         FieldPanel("faq_heading"),
-        #         FieldPanel("faq_description"),
-        #         FieldPanel("faqs"),
-        #     ],
-        #     heading="FAQs",
-        # ),
     ]
-
     promote_panels = Page.promote_panels
 
     settings_panels = Page.settings_panels
 
-    #############################################
+    ####################################################
     # Search
-    #############################################
+    ####################################################
 
     search_fields = Page.search_fields + [
         index.SearchField("title", boost=5),
@@ -1743,9 +2257,9 @@ class ServicePage(Page):
         index.SearchField("why_choose_heading"),
     ]
 
-    #############################################
+    ####################################################
     # Helper Properties
-    #############################################
+    ####################################################
 
     @property
     def service_count(self):
@@ -1768,8 +2282,49 @@ class ServicePage(Page):
         return len(self.why_choose_items or [])
 
     @property
-    def faq_count(self):
-        return len(self.faqs or [])
+    def card_image(self):
+        """
+        Returns the homepage card image.
+
+        Priority:
+        1. Dedicated service_card_image
+        2. Hero image
+        """
+
+        if self.service_card_image:
+            return self.service_card_image
+
+        if self.hero:
+            for block in self.hero:
+                if block.block_type == "hero":
+                    hero_image = block.value.get("hero_image")
+                    if hero_image:
+                        return hero_image
+
+        return None
+
+    @property
+    def card_description(self):
+        """
+        Returns a short description for homepage/service cards.
+        Falls back to the Introduction description.
+        """
+
+        if self.introduction:
+            for block in self.introduction:
+                if block.block_type == "intro":
+                    description = block.value.get("description")
+
+                    if description:
+                        return Truncator(
+                            strip_tags(str(description))
+                        ).chars(160)
+
+        return ""
+
+    ####################################################
+    # Meta
+    ####################################################
 
     class Meta:
         verbose_name = "Service Page"
@@ -1838,6 +2393,7 @@ class BlogIndexPage(Page):
         context["selected_category"] = selected_category
 
         return context
+
 
 class BlogPage(Page):
     template = "home/blog_page.html"
@@ -1909,6 +2465,7 @@ class BlogPage(Page):
         blank=True,
         default="",
     )
+
     author_designation = models.CharField(
         max_length=200,
         blank=True,
@@ -1961,6 +2518,7 @@ class BlogPage(Page):
         max_length=255,
         blank=True,
     )
+
     # =====================================================
     # Wagtail Admin Panels
     # =====================================================
@@ -2021,6 +2579,27 @@ class BlogPage(Page):
         ),
     ]
 
+    @property
+    def card_image(self):
+        """
+        Returns author photo as a fallback card image.
+        Replace this with a dedicated featured image if you add one later.
+        """
+        return self.author_photo
+
+
+    @property
+    def card_description(self):
+        """
+        Short description for listing cards.
+        """
+        if self.excerpt:
+            return Truncator(
+                strip_tags(str(self.excerpt))
+            ).chars(160)
+
+        return ""
+
     def get_context(self, request):
         context = super().get_context(request)
 
@@ -2046,7 +2625,7 @@ class BlogPage(Page):
 
     def __str__(self):
         return self.title
-        
+
 class ContactPage(Page):
     """
     Contact Us page with:
@@ -2241,6 +2820,7 @@ class ContactPage(Page):
             "ol",
         ],
     )
+
     # ======================================================
     # Office Information
     # ======================================================
@@ -2476,6 +3056,17 @@ class ContactPage(Page):
             ],
             heading="Bottom Call To Action",
         ),
+
+        # -----------------------------------------
+        # SEO
+        # -----------------------------------------
+        # MultiFieldPanel(
+        #     [
+        #         FieldPanel("meta_title"),
+        #         FieldPanel("meta_description"),
+        #     ],
+        #     heading="SEO",
+        # ),
     ]
 
     # ======================================================
@@ -2614,6 +3205,3 @@ Browser:
         except Exception:
             # Don't stop the form submission if email fails.
             pass
-
-
-

@@ -1,0 +1,122 @@
+{% load wagtailcore_tags %}
+
+<section class="hire-developers py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            {% if value.label %}
+                <span class="section-label">
+                    {{ value.label }}
+                </span>
+            {% endif %}
+
+            <h2 class="section-title">
+                {{ value.heading }}
+            </h2>
+
+            {% if value.description %}
+                <div class="section-description">
+                    {{ value.description|richtext }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="row g-5">
+
+            <!-- Assurance -->
+
+            <div class="col-lg-6">
+
+                <h3 class="mb-4">
+                    Why Hire From Us
+                </h3>
+
+                {% for item in value.assurance_items %}
+
+                    <div class="d-flex mb-4">
+
+                        {% if item.value.icon %}
+                            <i class="{{ item.value.icon }} me-3 fs-4"></i>
+                        {% endif %}
+
+                        <div>
+
+                            <h5>{{ item.value.title }}</h5>
+
+                            {% if item.value.description %}
+                                <p class="mb-0">
+                                    {{ item.value.description }}
+                                </p>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Hiring Process -->
+
+            <div class="col-lg-6">
+
+                <h3 class="mb-4">
+                    Hiring Process
+                </h3>
+
+                {% for step in value.hiring_steps %}
+
+                    <div class="d-flex mb-4">
+
+                        <div class="me-3">
+
+                            <span class="badge bg-primary">
+                                {{ step.value.step_number }}
+                            </span>
+
+                        </div>
+
+                        <div>
+
+                            <h5>
+                                {{ step.value.title }}
+                            </h5>
+
+                            {% if step.value.description %}
+                                <p class="mb-0">
+                                    {{ step.value.description }}
+                                </p>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% if value.button_link %}
+
+            <div class="text-center mt-5">
+
+                <a
+                    href="{% pageurl value.button_link %}"
+                    class="btn btn-primary btn-lg"
+                >
+                    {{ value.button_text }}
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

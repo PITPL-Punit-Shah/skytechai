@@ -1,0 +1,87 @@
+{% load wagtailcore_tags %}
+
+<section class="faq-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            {% if value.label %}
+                <span class="section-label">
+                    {{ value.label }}
+                </span>
+            {% endif %}
+
+            <h2 class="section-title">
+                {{ value.heading }}
+            </h2>
+
+            {% if value.description %}
+                <div class="section-description">
+                    {{ value.description|richtext }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div
+            class="accordion"
+            id="homepageFaqAccordion"
+        >
+
+            {% for item in value.faqs %}
+
+                <div class="accordion-item">
+
+                    <h2
+                        class="accordion-header"
+                        id="faqHeading{{ forloop.counter }}"
+                    >
+
+                        <button
+                            class="accordion-button {% if not forloop.first %}collapsed{% endif %}"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faqCollapse{{ forloop.counter }}"
+                            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+                            aria-controls="faqCollapse{{ forloop.counter }}"
+                        >
+
+                            {{ item.value.question }}
+
+                        </button>
+
+                    </h2>
+
+                    <div
+                        id="faqCollapse{{ forloop.counter }}"
+                        class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                        aria-labelledby="faqHeading{{ forloop.counter }}"
+                        data-bs-parent="#homepageFaqAccordion"
+                    >
+
+                        <div class="accordion-body">
+
+                            {{ item.value.answer|richtext }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center">
+
+                    No FAQs available.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>

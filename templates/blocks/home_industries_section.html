@@ -1,0 +1,96 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<section class="industries-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            {% if value.label %}
+                <span class="section-label">
+                    {{ value.label }}
+                </span>
+            {% endif %}
+
+            <h2 class="section-title">
+                {{ value.heading }}
+            </h2>
+
+            {% if value.description %}
+                <div class="section-description">
+                    {{ value.description|richtext }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for industry in value.industries %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="card h-100 border-0 shadow-sm">
+
+                        {% if industry.value.image %}
+
+                            {% image industry.value.image width-700 class="card-img-top" alt=industry.value.title %}
+
+                        {% endif %}
+
+                        <div class="card-body">
+
+                            {% if industry.value.icon %}
+
+                                <div class="mb-3">
+
+                                    <i class="{{ industry.value.icon }} fs-2"></i>
+
+                                </div>
+
+                            {% endif %}
+
+                            <h4 class="card-title">
+
+                                {{ industry.value.title }}
+
+                            </h4>
+
+                            {% if industry.value.description %}
+
+                                <p class="card-text">
+
+                                    {{ industry.value.description }}
+
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if industry.value.button_page %}
+
+                            <div class="card-footer bg-transparent border-0">
+
+                                <a
+                                    href="{% pageurl industry.value.button_page %}"
+                                    class="btn btn-outline-primary"
+                                >
+                                    {{ industry.value.button_text }}
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>

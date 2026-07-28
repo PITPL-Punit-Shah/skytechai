@@ -1,0 +1,82 @@
+{% load wagtailcore_tags %}
+
+<section class="development-process py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            {% if value.label %}
+                <span class="section-label">
+                    {{ value.label }}
+                </span>
+            {% endif %}
+
+            <h2 class="section-title">
+                {{ value.heading }}
+            </h2>
+
+            {% if value.description %}
+                <div class="section-description">
+                    {{ value.description|richtext }}
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for step in value.steps %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="process-card h-100">
+
+                        {% if step.value.step_number %}
+                            <div class="process-number">
+                                {{ step.value.step_number }}
+                            </div>
+                        {% endif %}
+
+                        {% if step.value.icon %}
+                            <div class="process-icon">
+                                <i class="{{ step.value.icon }}"></i>
+                            </div>
+                        {% endif %}
+
+                        <h4>
+                            {{ step.value.title }}
+                        </h4>
+
+                        {% if step.value.description %}
+                            <div>
+                                {{ step.value.description|richtext }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if value.button_link %}
+
+            <div class="text-center mt-5">
+
+                <a
+                    href="{% pageurl value.button_link %}"
+                    class="btn btn-primary"
+                >
+                    {{ value.button_text }}
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

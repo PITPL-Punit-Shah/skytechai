@@ -1,0 +1,117 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<section class="latest-blogs py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">
+                {{ page.blogs_label }}
+            </span>
+
+            <h2 class="section-title">
+                {{ page.blogs_heading }}
+            </h2>
+
+            {% if page.blogs_description %}
+                <p class="section-description">
+                    {{ page.blogs_description }}
+                </p>
+            {% endif %}
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for blog in latest_blogs %}
+
+                <div class="col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        {% if blog.card_image %}
+                            {% image blog.card_image width-700 class="card-img-top" alt=blog.title %}
+                        {% endif %}
+
+                        <div class="card-body">
+
+                            {% if blog.category_fk %}
+
+                                <span class="badge bg-primary mb-3">
+
+                                    {{ blog.category_fk.title }}
+
+                                </span>
+
+                            {% endif %}
+
+                            <h4>
+
+                                <a href="{% pageurl blog %}">
+
+                                    {{ blog.title }}
+
+                                </a>
+
+                            </h4>
+
+                            <p>
+
+                                {{ blog.card_description }}
+
+                            </p>
+
+                            <div class="small text-muted mb-3">
+
+                                {{ blog.publish_date|date:"M d, Y" }}
+
+                                •
+
+                                {{ blog.read_time }}
+
+                            </div>
+
+                            <a
+                                href="{% pageurl blog %}"
+                                class="btn btn-link p-0"
+                            >
+                                Read More →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+
+                    No blog posts found.
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if page.blogs_button_page %}
+
+            <div class="text-center mt-5">
+
+                <a
+                    href="{% pageurl page.blogs_button_page %}"
+                    class="btn btn-primary"
+                >
+                    {{ page.blogs_button_text }}
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

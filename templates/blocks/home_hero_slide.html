@@ -1,0 +1,157 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+    <section
+        class="hero-slide {{ value.background_class }}"
+        {% if value.background_image %}
+            {% image value.background_image original as bg %}
+            style="background-image:url('{{ bg.url }}');"
+        {% endif %}
+    >
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <!-- ========================================= -->
+                <!-- Left Content -->
+                <!-- ========================================= -->
+
+                <div class="col-lg-6">
+
+                    <div class="hero-content">
+
+                        {% if value.badge %}
+                            <span class="hero-badge">
+                                {{ value.badge }}
+                            </span>
+                        {% endif %}
+
+                        <h1 class="hero-title">
+
+                            {{ value.title }}
+
+                            {% if value.highlighted_text %}
+                                <span class="text-primary">
+                                    {{ value.highlighted_text }}
+                                </span>
+                            {% endif %}
+
+                        </h1>
+
+                        {% if value.description %}
+
+                            <div class="hero-description">
+
+                                {{ value.description|richtext }}
+
+                            </div>
+
+                        {% endif %}
+
+                        <div class="hero-buttons d-flex flex-wrap gap-3 mt-4">
+
+                            {% if value.primary_button_link %}
+
+                                <a
+                                    href="{% pageurl value.primary_button_link %}"
+                                    class="btn btn-primary btn-lg"
+                                >
+                                    {{ value.primary_button_text }}
+                                </a>
+
+                            {% endif %}
+
+                            {% if value.secondary_button_link %}
+
+                                <a
+                                    href="{% pageurl value.secondary_button_link %}"
+                                    class="btn btn-outline-primary btn-lg"
+                                >
+                                    {{ value.secondary_button_text }}
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- Right Content -->
+                <!-- ========================================= -->
+
+                <div class="col-lg-6">
+
+                    <div class="hero-image-wrapper text-center">
+
+                        {% if value.hero_image %}
+
+                            {% image value.hero_image width-900 class="img-fluid hero-image" alt=value.title %}
+
+                        {% endif %}
+
+                    </div>
+
+                    {% if value.features %}
+
+                        <div class="hero-features mt-5">
+
+                            <ul class="list-unstyled mb-0">
+
+                                {% for feature in value.features %}
+
+                                    <li class="d-flex align-items-center mb-3">
+
+                                        <span class="feature-icon me-3">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                        </span>
+
+                                        <span>
+
+                                            {{ feature.value.text }}
+
+                                        </span>
+
+                                    </li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+                    {% endif %}
+
+                    {% if value.technologies %}
+
+                        <div class="hero-technologies mt-4">
+
+                            <h6 class="mb-2">
+                                Technologies
+                            </h6>
+
+                            <p class="mb-0 text-muted">
+
+                                {{ value.technologies }}
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

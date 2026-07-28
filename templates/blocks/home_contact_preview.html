@@ -1,0 +1,79 @@
+{% load wagtailcore_tags %}
+
+<section class="contact-preview py-5">
+
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+
+                <span class="section-label">
+                    Contact Us
+                </span>
+
+                <h2>
+
+                    {{ page.contact_heading }}
+
+                </h2>
+
+                {{ page.contact_description|richtext }}
+
+                {% if contact_page %}
+
+                    <div class="mt-4">
+
+                        <div class="mb-3">
+
+                            <strong>Email</strong><br>
+
+                            <a href="mailto:{{ contact_page.email }}">
+                                {{ contact_page.email }}
+                            </a>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <strong>Phone</strong><br>
+
+                            <a href="tel:{{ contact_page.phone }}">
+                                {{ contact_page.phone }}
+                            </a>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Address</strong>
+
+                            <div>
+
+                                {{ contact_page.address_india|linebreaksbr }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-lg-7">
+
+                {% if contact_page %}
+
+                    {% include "includes/contact_form.html" %}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

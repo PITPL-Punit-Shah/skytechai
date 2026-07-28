@@ -1,0 +1,141 @@
+{% load wagtailcore_tags wagtailimages_tags %}
+
+<section class="py-5 home-introduction">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <!-- ===================================== -->
+            <!-- Left Content -->
+            <!-- ===================================== -->
+
+            <div class="col-lg-6">
+
+                {% if value.label %}
+
+                    <div class="tagline-divider mb-4">
+
+                        <span>{{ value.label }}</span>
+
+                    </div>
+
+                {% endif %}
+
+                {% if value.heading %}
+
+                    <h2 class="section-title mb-4">
+
+                        {{ value.heading }}
+
+                    </h2>
+
+                {% endif %}
+
+                {% if value.description %}
+
+                    <div class="text-secondary mb-4">
+
+                        {{ value.description|richtext }}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- Buttons -->
+
+                <div class="d-flex flex-wrap gap-3 mb-5">
+
+                    {% if value.primary_button_link %}
+
+                        <a
+                            href="{% pageurl value.primary_button_link %}"
+                            class="btn btn-brand"
+                        >
+                            {{ value.primary_button_text }}
+                        </a>
+
+                    {% endif %}
+
+                    {% if value.secondary_button_link %}
+
+                        <a
+                            href="{% pageurl value.secondary_button_link %}"
+                            class="btn btn-outline-brand"
+                        >
+                            {{ value.secondary_button_text }}
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Why Choose Cards -->
+
+                {% if value.cards %}
+
+                    <div class="row g-4">
+
+                        {% for card in value.cards %}
+
+                            <div class="col-md-6">
+
+                                <div class="intro-feature-card h-100">
+
+                                    {% if card.icon %}
+
+                                        <div class="feature-icon mb-3">
+
+                                            <i class="{{ card.icon }}"></i>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    <h5 class="mb-2">
+
+                                        {{ card.title }}
+
+                                    </h5>
+
+                                    {% if card.description %}
+
+                                        <p class="text-secondary mb-0">
+
+                                            {{ card.description }}
+
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- Right Image -->
+            <!-- ===================================== -->
+
+            <div class="col-lg-6 text-center">
+
+                {% if value.image %}
+
+                    {% image value.image width-900 class="img-fluid rounded-4 shadow" alt=value.heading %}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
